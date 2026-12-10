@@ -1,11 +1,11 @@
 # Accounts map
 
-Edit this table in each company's copy of the plugin repo. Claude checks it against `list_organizations` / `list_projects` at the start of a conversation and trusts the live result when they differ.
+Claude checks this against `list_organizations` / `list_projects` on each Supabase connector at the start of a conversation and trusts the live result when they differ. Connector names vary (for example "Supabase", "Supabase MCP (Beta)", "Supabase – Menopause Experts"), so identify each connector by the organisation it returns, not by its name.
 
-| Company | Supabase organisation | Projects (name → purpose) | Connector in Health Champions' Claude | Connector in Menopause Experts' Claude |
+| Company | Supabase organisation | Projects | Connector in Health Champions' Claude | Connector in Menopause Experts' Claude |
 | --- | --- | --- | --- | --- |
-| Health Champions International (HCI) / Menopause Champions | fill in | CRM and website database for menopausechampions.com | Native Supabase | Supabase – Health Champions (second account) |
-| Menopause Experts (MEG) | fill in | Waiting list for the menopauseexperts.com holding page; later the MEG platform and its own CRM | Supabase – Menopause Experts (second account) | Native Supabase |
+| Health Champions International (HCI) / Menopause Champions | `menopausechampions` (`eqlbykcyhmlpujzpcuvp`) | `menopausechampions` (`bkqitmgrfhcmyigufdgs`, eu-west-1): CRM and website database for menopausechampions.com | Native Supabase | Custom connector, suggested name "Supabase – Health Champions" |
+| Menopause Experts (MEG) | Menopause Experts (`wqnnzvwpjaeeyymdlnaw`) | Menopause Experts (`gzrkwermkvczzvgrvqko`, eu-west-1): waiting list for the menopauseexperts.com holding page; later the MEG platform and its own CRM | Custom connector, suggested name "Supabase – Menopause Experts" | Native Supabase |
 
 Notes
 

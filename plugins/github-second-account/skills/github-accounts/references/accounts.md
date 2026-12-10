@@ -1,11 +1,11 @@
 # Accounts map
 
-Edit this table in each company's copy of the plugin repo. Claude checks it against `get_me` and the live organisation list at the start of a conversation and trusts the live result when they differ.
+Claude checks this against `get_me` on each GitHub connection at the start of a conversation and trusts the live result when they differ. Connector names vary (for example "GitHub", "GitHub MCP Server", "GitHub – Menopause Experts"), so identify each connection by the login it returns, not by its name.
 
-| Company | GitHub organisation | Main repos | Connector in Health Champions' Claude | Connector in Menopause Experts' Claude |
+| Company | GitHub user / organisation | Main repos | Connection in Health Champions' Claude | Connection in Menopause Experts' Claude |
 | --- | --- | --- | --- | --- |
-| Health Champions International (HCI) / Menopause Champions | `menopausechampions` | `menopausechampions/menopausechampions` (website + CRM, deploys on Vercel) | Native GitHub | GitHub – Health Champions (second account) |
-| Menopause Experts (MEG) | `menopauseexperts` | to be created (clone of the Health Champions codebase, own CRM) | GitHub – Menopause Experts (second account) | Native GitHub |
+| Health Champions International (HCI) / Menopause Champions | user `maxmenopausechampions`, organisation `menopausechampions` | `menopausechampions/menopausechampions` (website + CRM, deploys on Vercel), `menopausechampions/claude-plugins` (these plugins) | Native GitHub integration | Custom connector `https://api.githubcopilot.com/mcp/`, suggested name "GitHub – Health Champions" |
+| Menopause Experts (MEG) | user `maxmenopauseexperts` (organisation to be confirmed) | to be created (clone of the Health Champions codebase, own CRM) | Custom connector `https://api.githubcopilot.com/mcp/`, suggested name "GitHub – Menopause Experts" | Native GitHub integration |
 
 Notes
 

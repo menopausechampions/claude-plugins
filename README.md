@@ -1,24 +1,32 @@
 # Champions Claude plugins
 
-Shared Claude plugins for Health Champions International / Menopause Champions and Menopause Experts. They let Claude use a **second** GitHub or Supabase account (the other company's) next to the native connectors, in any Claude account.
+Shared Claude plugins for Health Champions International / Menopause Champions and Menopause Experts. They let Claude work with a **second** GitHub or Supabase account (the other company's) next to the native connectors, in any Claude account.
 
-| Plugin | Connector | Skills |
+| Plugin | What it adds |
+| --- | --- |
+| `github-second-account` | Identifies each GitHub connection by its login, routes work by repo owner, confirms the account before every write, prefers branch + PR, keeps secrets and customer data from crossing between companies, setup help. |
+| `supabase-second-account` | Identifies each Supabase connection by its organisation, routes by project ref, migrations for DDL, confirmed writes with row counts, RLS on new tables, advisors after changes, schema-copy steps, setup help. |
+
+No keys, tokens or customer data live in this repo. Every account is linked by GitHub's or Supabase's own sign-in.
+
+## Set up a Claude account (about 2 minutes, once per account)
+
+1. **Plugins:** Customize → Plugins → **+** → Add marketplace → `menopausechampions/claude-plugins`, then install both plugins. They follow the account into chat, Cowork and Claude Code and update when this repo changes.
+2. **Connectors:** Customize → Connectors → Add custom connector, sign-in settings left at their defaults:
+
+| Name | URL | On Connect |
 | --- | --- | --- |
-| `supabase-second-account` | Included: Supabase's official server, OAuth sign-in, you pick the organisation | Project routing, migration and SQL safeguards, schema-copy steps, setup help |
-| `github-second-account` | Coming: needs the GitHub sign-in bridge (GitHub only accepts pre-registered sign-in apps) | Account routing, write safeguards, cross-company copy rules, setup help |
+| Supabase – <other company> | `https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching` | Choose the other company's organisation |
+| GitHub – <other company> | `https://api.githubcopilot.com/mcp/` | Be signed in to github.com as the other company's user first |
 
-No keys, tokens or customer data live in this repo. Every account is linked by the service's own sign-in.
+3. **Check:** in a new chat ask "which GitHub login and which Supabase organisations does each connector reach?"
 
-## Install (once per Claude account)
+Verified Dec 2026 in the Health Champions Claude account: native Supabase → menopausechampions; custom Supabase → Menopause Experts; custom GitHub → maxmenopauseexperts.
 
-1. Customize → Plugins → **+** → Add marketplace → `menopausechampions/claude-plugins`.
-2. Install **Supabase second account** and **GitHub second account**.
-3. Open each plugin's page → Connectors → **Connect**, and sign in as the other company's account.
+The connectors are custom connectors rather than part of the plugins on purpose: a plugin-declared Supabase connector was merged into the native Supabase connection instead of signing in separately, and GitHub's server only accepts pre-registered sign-in apps.
 
-Plugins added this way are saved to the Claude account, so they follow it into chat, Cowork and Claude Code, and update when this repo changes.
+**Claude Code only:** `/plugin marketplace add menopausechampions/claude-plugins`, then `/plugin install supabase-second-account@champions-claude-plugins` and `/plugin install github-second-account@champions-claude-plugins`. Custom connectors added on claude.ai carry over when Claude Code is signed in with the same Claude account.
 
-**Claude Code only:** `/plugin marketplace add menopausechampions/claude-plugins`, then `/plugin install supabase-second-account@champions-claude-plugins` and `/plugin install github-second-account@champions-claude-plugins`.
+## Optional: connector bridge
 
-## Using it for Menopause Experts
-
-Install from this same repo. In each plugin's `references/accounts.md`, the "Connector in Menopause Experts' Claude" column already describes that side: there, Health Champions is the second account.
+`bridge/` is a tested, not deployed, OAuth + MCP proxy that would give the connectors their own address so they could ship inside the plugins. Only needed if the custom-connector route stops working. See `bridge/README.md`.

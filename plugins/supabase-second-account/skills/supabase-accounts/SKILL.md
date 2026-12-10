@@ -16,7 +16,7 @@ Each connection acts on real production databases with the rights of the account
 
 At the first Supabase request in a conversation:
 
-1. List the Supabase-related tools. A connector whose name contains "Supabase" plus a company name or "second" is the second account.
+1. List the Supabase-related tools. Names vary ("Supabase", "Supabase MCP (Beta)", "Supabase – Menopause Experts"), so do not decide by name; the organisation each connector returns decides.
 2. On each connection call `list_organizations` and `list_projects` (if the connector is scoped to one project these are unavailable; use `get_project_url` instead). Record each project's name, `project_ref` and organisation.
 3. Compare with `references/accounts.md`. If live results disagree, trust them and tell the user in one line.
 

@@ -24,10 +24,10 @@ Present these as short numbered steps, filled in with the company name:
 
 1. **Choose the name.** Use "Supabase – <Company>" (for example "Supabase – Menopause Experts"). The name becomes the tool prefix, so keep it stable.
 2. **Add the connector.**
-   - If this plugin is installed, it already declares the connector ("supabase-second-account"): open the plugin's page → Connectors → Connect, and skip to step 3. The URL lists the default tool groups explicitly so it stays separate from the native Supabase connection.
    - Team or Enterprise Owner, for everyone: Organization settings → Connectors → Add → Custom → Web.
    - Otherwise, for yourself: Customize → Connectors → Add custom connector.
-   - URL: `https://mcp.supabase.com/mcp` (add any optional settings above). Leave the OAuth fields empty.
+   - URL: `https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching` (the default tool groups written out; tested working beside the native connector, Dec 2026). Leave the OAuth fields empty.
+   - Do not rely on a connector declared inside a plugin for this: it was merged into the native Supabase connection instead of signing in separately.
 3. **Be signed in to the right Supabase user.** If the second organisation belongs to a different Supabase login, sign in to that login at supabase.com/dashboard in the same browser first.
 4. **Connect.** Customize → Connectors → the new connector → Connect. On Supabase's screen, choose the **second company's organisation** and approve.
 5. **Check it.** In a new chat, ask: "Using Supabase – <Company>, list my organisations and projects." Only the second company's organisation should appear; the native Supabase connector should still show the first.

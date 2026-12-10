@@ -16,8 +16,8 @@ Both connections act with the full rights of the account that signed in. Treat e
 
 At the first GitHub request in a conversation:
 
-1. List the GitHub-related tools available. A connector whose name contains "GitHub" plus a company name or "second" is the second account.
-2. Call `get_me` on each GitHub connection that has it. Record the login and, where relevant, call `get_teams` or search repos to see which organisations it reaches.
+1. List the GitHub-related tools available. Names vary ("GitHub MCP Server", "GitHub – Menopause Experts"), so do not decide by name.
+2. Call `get_me` on each GitHub MCP connection; the login decides which company it is. Record the login and, where relevant, call `get_teams` or search repos to see which organisations it reaches.
 3. Compare with `references/accounts.md` (which company owns which org and which connector name). If the live result disagrees with the file, trust the live result and tell the user in one line.
 
 Do not repeat this on every call; once per conversation is enough unless a call fails with a permission error.

@@ -1,6 +1,6 @@
 {
   "name": "github-second-account",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Use a second GitHub account (another organisation) alongside the native GitHub connector, with the same tools, account routing and write safeguards. The account is linked by OAuth sign-in through a custom connector; no tokens are stored in this plugin.",
   "author": {
     "name": "Health Champions International"

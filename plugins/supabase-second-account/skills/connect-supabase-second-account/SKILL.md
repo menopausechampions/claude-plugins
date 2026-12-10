@@ -34,6 +34,8 @@ Present these as short numbered steps, filled in with the company name:
 
 ## Troubleshooting
 
+- **The official Supabase plugin shows "Supabase MCP (Beta)" (or another custom name) inside it, or the native and second connectors keep signing each other out:** there is a custom connector on `mcp.supabase.com`. Claude attaches the official plugin to whichever connector already uses that address, so both become one sign-in. Remove that custom connector, reconnect the official Supabase connector to the first company's organisation, and connect the second account only through the bridge address.
+
 - **Wrong organisation shows up:** Disconnect, connect again, and pick the other organisation on Supabase's consent screen.
 - **`list_projects` is missing:** The URL has `project_ref`; that is expected. Remove it to see every project in the organisation.
 - **Writes fail with a read-only error:** The URL has `read_only=true`, or the grant only included read scopes. Re-add the connector without it if writes are wanted.

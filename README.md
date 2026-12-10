@@ -21,7 +21,9 @@ No keys, tokens or customer data live in this repo. Every account is linked by G
 
 3. **Check:** in a new chat ask "which GitHub login and which Supabase organisations does each connector reach?"
 
-Verified Dec 2026 in the Health Champions Claude account: native Supabase → menopausechampions; custom Supabase → Menopause Experts; custom GitHub → maxmenopauseexperts.
+Verified 10 Dec 2026 in the Health Champions Claude account: official Supabase → menopausechampions; Supabase through the bridge → Menopause Experts, both connected at once; GitHub MCP → maxmenopauseexperts beside the built-in GitHub integration.
+
+Never add a custom connector on `mcp.supabase.com`: Claude attaches the official Supabase plugin to it, and the native and second connections become one sign-in that the two keep taking from each other.
 
 The connectors are custom connectors rather than part of the plugins on purpose: a plugin-declared Supabase connector was merged into the native Supabase connection instead of signing in separately, and GitHub's server only accepts pre-registered sign-in apps.
 

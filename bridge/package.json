@@ -1,0 +1,11 @@
+{
+  "name": "claude-connector-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OAuth 2.1 + MCP proxy giving second-account GitHub and Supabase connectors their own address for Claude.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node test/bridge.test.js"
+  }
+}

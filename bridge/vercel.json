@@ -1,9 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/:path*", "destination": "/api/bridge?__path=:path*" }
+    {
+      "source": "/",
+      "destination": "/api/bridge?__path="
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api/bridge?__path=:path*"
+    }
   ],
   "functions": {
-    "api/bridge.js": { "maxDuration": 300 }
+    "api/bridge.js": {
+      "maxDuration": 300
+    }
   }
 }

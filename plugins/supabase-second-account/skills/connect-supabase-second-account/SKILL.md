@@ -9,7 +9,7 @@ The account is linked by Supabase's own sign-in. Never ask for, accept or store 
 
 ## Background for Claude
 
-- The connection is a **custom connector** pointing at Supabase's official remote MCP server, `https://mcp.supabase.com/mcp`. It supports OAuth with automatic client registration, so no OAuth app is needed.
+- The connection is a **custom connector** pointing at the connector bridge, `https://claude-connectors-sigma.vercel.app/supabase/mcp`, which signs in through Supabase's own OAuth (app "Claude connector bridge") and passes requests to Supabase's official MCP server. It must not point at `mcp.supabase.com` directly: Claude keeps one sign-in per server address, so a second connector there shares the native connector's sign-in and each knocks the other out (seen Dec 2026).
 - Supabase authorises per organisation: on the consent screen the user picks which organisation the connection may use. If one Supabase login belongs to both companies' organisations, the second connector is simply authorised for the other organisation.
 - Optional URL settings, combinable with `&`:
   - `project_ref=<ref>` limits the connector to one project (account-level tools such as `list_projects` disappear).
@@ -26,10 +26,9 @@ Present these as short numbered steps, filled in with the company name:
 2. **Add the connector.**
    - Team or Enterprise Owner, for everyone: Organization settings → Connectors → Add → Custom → Web.
    - Otherwise, for yourself: Customize → Connectors → Add custom connector.
-   - URL: `https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching` (the default tool groups written out; tested working beside the native connector, Dec 2026). Leave the OAuth fields empty.
-   - Do not rely on a connector declared inside a plugin for this: it was merged into the native Supabase connection instead of signing in separately.
+   - URL: `https://claude-connectors-sigma.vercel.app/supabase/mcp`. Leave the OAuth fields empty. Optional settings go on the end, for example `?project_ref=...&read_only=true`.
 3. **Be signed in to the right Supabase user.** If the second organisation belongs to a different Supabase login, sign in to that login at supabase.com/dashboard in the same browser first.
-4. **Connect.** Customize → Connectors → the new connector → Connect. On Supabase's screen, choose the **second company's organisation** and approve.
+4. **Connect.** Customize → Connectors → the new connector → Connect. On Supabase's screen ("Authorize Claude connector bridge"), choose the **second company's organisation** and approve.
 5. **Check it.** In a new chat, ask: "Using Supabase – <Company>, list my organisations and projects." Only the second company's organisation should appear; the native Supabase connector should still show the first.
 6. **No approval prompts (optional).** Under Customize → Connectors → the connector, the user can set its tools to "Always allow". Only the user can change this setting; Claude does not change its own permissions.
 

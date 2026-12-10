@@ -16,7 +16,7 @@ No keys, tokens or customer data live in this repo. Every account is linked by G
 
 | Name | URL | On Connect |
 | --- | --- | --- |
-| Supabase – <other company> | `https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching` | Choose the other company's organisation |
+| Supabase – <other company> | `https://claude-connectors-sigma.vercel.app/supabase/mcp` | Choose the other company's organisation on "Authorize Claude connector bridge" |
 | GitHub – <other company> | `https://api.githubcopilot.com/mcp/` | Be signed in to github.com as the other company's user first |
 
 3. **Check:** in a new chat ask "which GitHub login and which Supabase organisations does each connector reach?"
@@ -27,6 +27,6 @@ The connectors are custom connectors rather than part of the plugins on purpose:
 
 **Claude Code only:** `/plugin marketplace add menopausechampions/claude-plugins`, then `/plugin install supabase-second-account@champions-claude-plugins` and `/plugin install github-second-account@champions-claude-plugins`. Custom connectors added on claude.ai carry over when Claude Code is signed in with the same Claude account.
 
-## Optional: connector bridge
+## Connector bridge (Supabase)
 
-`bridge/` is a tested, not deployed, OAuth + MCP proxy that would give the connectors their own address so they could ship inside the plugins. Only needed if the custom-connector route stops working. See `bridge/README.md`.
+Claude keeps one sign-in per server address, so a second connector on `mcp.supabase.com` shares the native connector's sign-in and the two knock each other out. The second Supabase account therefore connects through `bridge/`, deployed on Vercel (team Health Champions International, project `claude-connectors`) at `https://claude-connectors-sigma.vercel.app`. It signs in with Supabase's OAuth (app "Claude connector bridge" on the menopausechampions organisation) and forwards to Supabase's official MCP server. GitHub does not need it. See `bridge/README.md`.

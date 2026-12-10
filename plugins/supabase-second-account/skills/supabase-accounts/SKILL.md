@@ -59,7 +59,7 @@ Start with `get_logs` / `query_logs` for the relevant service (api, postgres, au
 If the user asks for work on the other company's Supabase and no connector returns that organisation, or calls return an auth error, stop before doing any of the work. Tell the user the connector isn't added to this Claude session and give the links:
 
 - [Customize → Connectors](https://claude.ai/customize/connectors) → Add custom connector, sign-in settings left at their defaults
-- URL `https://mcp.supabase.com/mcp?features=docs,account,database,debugging,development,functions,branching`, then Connect and choose the other company's organisation
+- URL `https://claude-connectors-sigma.vercel.app/supabase/mcp` (the connector bridge; it must not be `mcp.supabase.com`, because two connectors on that address share one sign-in and knock each other out), then Connect and choose the other company's organisation
 - If the tools still don't appear, start a new chat
 
 Never fall back to the other company's connector. The `connect-supabase-second-account` skill has the full steps. Never ask for a personal access token or service-role key, and never put one in a file, URL or connector header.

@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Claude plugins shared across Health Champions / Menopause Champions and Menopause Experts: second-account GitHub and Supabase that sit beside the native connectors.",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "github-second-account",
       "source": "./plugins/github-second-account",
       "description": "Use a second GitHub account (another organisation) alongside the native GitHub connector, with the same tools, account routing and write safeguards.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "development",
       "keywords": [
         "github",
@@ -24,7 +24,7 @@
       "name": "supabase-second-account",
       "source": "./plugins/supabase-second-account",
       "description": "Use a second Supabase account or organisation alongside the native Supabase connector, with the same tools, project routing and database safeguards.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "database",
       "keywords": [
         "supabase",

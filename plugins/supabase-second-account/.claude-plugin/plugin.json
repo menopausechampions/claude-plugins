@@ -1,6 +1,6 @@
 {
   "name": "supabase-second-account",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Use a second Supabase account or organisation alongside the native Supabase connector, with the same tools, project routing and database safeguards. The account is linked by OAuth sign-in through a custom connector; no keys are stored in this plugin.",
   "author": {
     "name": "Health Champions International"

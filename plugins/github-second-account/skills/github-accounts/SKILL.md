@@ -53,4 +53,10 @@ The two accounts belong to different companies. When the user asks to copy code,
 
 ## 6. If the second connection is missing or signed out
 
-If no second-account GitHub tools are present, or calls return an auth error, say so in one line and offer the `connect-github-second-account` skill steps. Do not ask the user for a personal access token, and do not put tokens in files, URLs or commits.
+If the user asks for work on the other company's GitHub and no connection's `get_me` returns that login, or calls return an auth error, stop before doing any of the work. Tell the user the connector isn't added to this Claude session and give the links:
+
+- [Customize → Connectors](https://claude.ai/customize/connectors) → Add custom connector, sign-in settings left at their defaults
+- URL `https://api.githubcopilot.com/mcp/`; before Connect, sign in to github.com as the other company's user in the same browser
+- If the tools still don't appear, start a new chat
+
+Never fall back to the other company's account. The `connect-github-second-account` skill has the full steps. Do not ask the user for a personal access token, and do not put tokens in files, URLs or commits.

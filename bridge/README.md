@@ -16,9 +16,9 @@ Optional settings go on the connector address and are passed through, for exampl
 1. Vercel → New Project → import `menopausechampions/claude-plugins`, **Root Directory** `bridge`, no framework, no build command.
 2. GitHub OAuth app (organisation settings → Developer settings → OAuth Apps): callback `https://<bridge>/github/callback`.
 3. Supabase OAuth app (organisation settings → OAuth Apps): redirect `https://<bridge>/supabase/callback`.
-4. Vercel → Settings → Environment Variables: `BRIDGE_SECRET` (random, 32+ characters), `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET`, `PUBLIC_URL` (`https://<bridge>`). Redeploy.
+4. Vercel → Settings → Environment Variables: `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET`, `PUBLIC_URL` (`https://<bridge>`), and for GitHub `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `SUPABASE_CLIENT_ID`, `SUPABASE_CLIENT_SECRET`, `PUBLIC_URL` (`https://<bridge>`). Redeploy.
 
-Changing `BRIDGE_SECRET` signs everyone out.
+The encryption key is derived from the client secrets unless `BRIDGE_SECRET` (32+ characters) is set. Changing whichever is used signs everyone out.
 
 ## Test
 

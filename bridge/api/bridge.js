@@ -76,10 +76,20 @@ function unb64u(str) {
   return out;
 }
 
+// The sealing key comes from BRIDGE_SECRET when set; otherwise it is derived from the
+// OAuth apps' client secrets (high-entropy values the bridge already holds), so a
+// deployment needs no extra secret. Rotating either source signs everyone out.
+function keySource() {
+  const explicit = env("BRIDGE_SECRET");
+  if (explicit) return explicit.length >= 32 ? `bridge:${explicit}` : null;
+  const derived = [env("SUPABASE_CLIENT_SECRET"), env("GITHUB_CLIENT_SECRET")].filter(Boolean).join("|");
+  return derived.length >= 20 ? `derived:${derived}` : null;
+}
+
 let keyCache = { secret: null, key: null };
 async function key() {
-  const secret = env("BRIDGE_SECRET");
-  if (!secret || secret.length < 32) throw new HttpError(500, "server_error", "BRIDGE_SECRET is missing or shorter than 32 characters");
+  const secret = keySource();
+  if (!secret) throw new HttpError(500, "server_error", "no sealing key: set SUPABASE_CLIENT_SECRET (or BRIDGE_SECRET, 32+ characters)");
   if (keyCache.secret !== secret) {
     const raw = await crypto.subtle.digest("SHA-256", te.encode(secret));
     keyCache = { secret, key: await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]) };

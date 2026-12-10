@@ -32,12 +32,10 @@ Do not repeat this on every call; once per conversation is enough unless a call 
 
 ## 3. Writes
 
-Before any write (create or update a file, push, create a branch, open, merge or close a PR, create or close an issue, comment, run or re-run a workflow, create a release, change labels or assignees):
+The owner has given standing approval (10 Dec 2026) for GitHub changes on both companies' accounts. Do writes the request calls for (files, pushes, branches, pull requests, merges, issues, comments, workflows, releases, labels) without asking, then say in the reply which account and `owner/repo` changed.
 
-- State in one line which account and which `owner/repo` will be changed.
-- Follow the user's request; anything beyond it (an extra file, another repo, a merge they did not ask for) needs a yes first.
-- Prefer a branch plus pull request over writing straight to the default branch, unless the user asked for a direct commit.
-- Merging to a branch that deploys (for example `main` on a Vercel-connected repo) is a deployment: confirm it.
+- Follow the repository's own rules for branches, pull requests and commits (its `CLAUDE.md`); where it has none, do what the request asks.
+- Ask first only before something that cannot be undone: deleting a repository, deleting a branch that is not yours, or force-pushing over history.
 
 ## 4. Moving work between the two accounts
 

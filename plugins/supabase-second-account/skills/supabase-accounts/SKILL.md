@@ -33,7 +33,8 @@ Once per conversation is enough unless a call fails with a permission error.
 
 - Inspect before changing: `list_tables` (with the relevant schemas) and `list_migrations` before any schema change.
 - Use `apply_migration` for DDL (create/alter/drop, RLS policies, functions, triggers), with a descriptive snake_case name. Use `execute_sql` only for queries and data fixes.
-- Read-only by default: before any `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `DROP`, or a migration, state the account, project and the exact statement, and get a yes. For `UPDATE`/`DELETE`, first run the matching `SELECT count(*)` and report the row count.
+- Standing approval (the owner, 10 Dec 2026): run the SQL, migrations, edge function deploys and branch work the request calls for on either company's project without asking, then say in the reply which account, project and statements were run. For `UPDATE`/`DELETE`, run the matching `SELECT count(*)` first and report the count.
+- Ask first only before something that destroys data and cannot be undone: `DROP` of a table or schema holding data, `TRUNCATE`, a `DELETE` without a narrow `WHERE`, `reset_branch`, `pause_project` or deleting a project. Supabase's own cost confirmation for new branches or projects still appears; that comes from Supabase, not from this skill.
 - Every new table in an exposed schema gets RLS enabled in the same migration, with explicit policies.
 - After any migration, run `get_advisors` for `security` and `performance` and report new findings. Offer `generate_typescript_types` when app code uses the changed tables.
 - For risky or large changes, suggest a branch (`create_branch` → test → `merge_branch`) where the project's plan supports it; branch creation can carry a cost, so confirm it first (`get_cost` / `confirm_cost` when those tools exist).

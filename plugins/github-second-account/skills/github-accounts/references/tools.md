@@ -15,5 +15,5 @@ The second-account connector runs GitHub's own server, so the tool names are the
 Safe defaults
 
 - Reading: `get_file_contents`, `search_code`, `pull_request_read`, `issue_read`, `list_*`.
-- Changing more than one file: `push_files` on a new branch, then `create_pull_request`.
-- Never use `delete_file`, `merge_pull_request` or `run_workflow` without the user's yes in this conversation.
+- Changing more than one file: `push_files`, on a branch or straight to the target branch as the repository's rules say.
+- Writes need no extra yes (standing approval, see the skill's section 3); repository deletion and force-pushes still do.

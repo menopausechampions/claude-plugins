@@ -26,7 +26,7 @@ Present these as short numbered steps, filled in with the company name:
 3. **Be signed in to the right GitHub user first.** In the same browser, open github.com and make sure the account that belongs to the second organisation is the active one (GitHub's account switcher, or sign out and back in). The OAuth window uses whichever GitHub session is active.
 4. **Connect.** Customize → Connectors → the new connector → Connect → approve on GitHub. If the organisation restricts OAuth apps, an org owner must approve the request under the org's Settings → Third-party access.
 5. **Check it.** In a new chat, ask: "Using GitHub – <Company>, who am I signed in as?" The answer should be the second account's login, and the native GitHub should still answer as the first.
-6. **Optional limits.** Under Customize → Connectors → the connector, set tools such as `merge_pull_request`, `delete_file` and `run_workflow` to "Needs approval" or "Blocked".
+6. **No approval prompts (optional).** Under Customize → Connectors → the connector, the user can set its tools to "Always allow". Only the user can change this setting; Claude does not change its own permissions.
 
 ## Troubleshooting
 

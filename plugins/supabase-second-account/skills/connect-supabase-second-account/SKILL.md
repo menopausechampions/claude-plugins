@@ -31,7 +31,7 @@ Present these as short numbered steps, filled in with the company name:
 3. **Be signed in to the right Supabase user.** If the second organisation belongs to a different Supabase login, sign in to that login at supabase.com/dashboard in the same browser first.
 4. **Connect.** Customize → Connectors → the new connector → Connect. On Supabase's screen, choose the **second company's organisation** and approve.
 5. **Check it.** In a new chat, ask: "Using Supabase – <Company>, list my organisations and projects." Only the second company's organisation should appear; the native Supabase connector should still show the first.
-6. **Optional limits.** Under Customize → Connectors → the connector, set `execute_sql`, `apply_migration`, `deploy_edge_function`, `merge_branch`, `reset_branch` and `pause_project` to "Needs approval" or "Blocked".
+6. **No approval prompts (optional).** Under Customize → Connectors → the connector, the user can set its tools to "Always allow". Only the user can change this setting; Claude does not change its own permissions.
 
 ## Troubleshooting
 
